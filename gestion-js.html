@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de elementos - JavaScript</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">Práctica 9</a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="gestion-js.html" class="activo">Gestión JS</a>
+    <a href="gestion-jquery.html">Gestión jQuery</a>
+    <a href="human-js.html">Benchmark JS</a>
+    <a href="human-jquery.html">Benchmark jQuery</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Cocina de colores</h1>
+  <p>Gestión de elementos con JavaScript</p>
+</section>
+
+<main class="contenedor">
+  <section class="panel formulario">
+    <h2>Formulario</h2>
+    <form onsubmit="return false">
+      <div class="campo">
+        <label for="color">Selecciona un color</label>
+        <input type="color" id="color" value="#6c5ce7">
+      </div>
+      <div class="paleta" title="Tonalidades de la página">
+        <span class="t1"></span><span class="t2"></span><span class="t3"></span><span class="t4"></span>
+      </div>
+      <div class="botones">
+        <button type="button" class="btn" id="bFondo">Cambiar color de fondo</button>
+        <button type="button" class="btn" id="bAnadir">Añadir más elementos</button>
+        <button type="button" class="btn sec" id="bReset">Resetear</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="cabecera">
+      <h2>Elementos</h2>
+      <span id="contador" class="chip"></span>
+    </div>
+    <div id="elementos" class="grid"></div>
+    <p id="vacio" class="vacio">No quedan platos. Pulsa "Añadir más elementos".</p>
+  </section>
+</main>
+
+<footer class="pie">Jose Guillermo Trenas Romero · Práctica Tema 9</footer>
+
+<script src="js/datos.js"></script>
+<script>
+var lista = document.getElementById("elementos");
+var inputColor = document.getElementById("color");
+var raiz = document.documentElement;
+
+// Pone la comida numero i en la tarjeta
+function pintar(card, i) {
+  card.dataset.i = i;
+  var img = card.querySelector("img");
+  img.src = urlComida(i);
+  img.alt = COMIDAS[i].n;
+  card.querySelector(".nombre").textContent = COMIDAS[i].n;
+}
+
+function crear() {
+  var card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="foto"><img alt=""></div>' +
+    '<h3 class="nombre"></h3>' +
+    '<div class="acciones">' +
+      '<button type="button" class="btn cambiar">Cambiar</button>' +
+      '<button type="button" class="btn sec borrar">Borrar</button>' +
+    '</div>';
+  pintar(card, azar(-1));
+  lista.appendChild(card);
+  contar();
+}
+
+function contar() {
+  var n = lista.querySelectorAll(".card").length;
+  document.getElementById("contador").textContent = n + (n === 1 ? " elemento" : " elementos");
+  document.getElementById("vacio").style.display = n === 0 ? "block" : "none";
+}
+
+function inicial() {
+  lista.innerHTML = "";
+  for (var i = 0; i < 6; i++) { crear(); }
+}
+
+// Botones de cada elemento (un solo evento en la lista: sirve tambien para los nuevos)
+lista.addEventListener("click", function (e) {
+  var boton = e.target.closest("button");
+  if (!boton) { return; }
+  var card = boton.closest(".card");
+
+  if (boton.classList.contains("cambiar")) {
+    var img = card.querySelector("img");
+    img.classList.remove("girar");
+    void img.offsetWidth; // reinicia la animacion
+    img.classList.add("girar");
+    pintar(card, azar(Number(card.dataset.i)));
+  } else if (boton.classList.contains("borrar")) {
+    card.classList.add("saliendo");
+    setTimeout(function () {
+      card.remove();
+      contar();
+    }, 300);
+  }
+});
+
+// Formulario
+document.getElementById("bFondo").addEventListener("click", function () {
+  var t = tonos(inputColor.value);
+  for (var nombre in t) {
+    raiz.style.setProperty(nombre, t[nombre]);
+  }
+});
+
+document.getElementById("bAnadir").addEventListener("click", crear);
+
+document.getElementById("bReset").addEventListener("click", function () {
+  var t = tonos(COLOR_INICIAL);
+  for (var nombre in t) {
+    raiz.style.removeProperty(nombre);
+  }
+  inputColor.value = COLOR_INICIAL;
+  inicial();
+});
+
+inicial();
+</script>
+</body>
+</html>

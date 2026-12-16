@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Human Benchmark - jQuery</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html">Práctica 9</a>
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="gestion-js.html">Gestión JS</a>
+    <a href="gestion-jquery.html">Gestión jQuery</a>
+    <a href="human-js.html">Benchmark JS</a>
+    <a href="human-jquery.html" class="activo">Benchmark jQuery</a>
+  </nav>
+</header>
+
+<section id="hb" class="hb inicio" tabindex="0" role="button" aria-live="polite"></section>
+
+<footer class="pie">Jose Guillermo Trenas Romero · Práctica Tema 9</footer>
+
+<script src="js/pantallas.js"></script>
+<script>
+$(function () {
+  var $hb = $("#hb");
+  var estado = "inicio";
+  var temporizador = null;
+  var inicio = 0;
+
+  function mostrar(nuevo, ms) {
+    estado = nuevo;
+    $hb.attr("class", "hb " + nuevo).html(pantalla(nuevo, ms));
+  }
+
+  function pulsar() {
+    if (estado === "inicio" || estado === "resultado" || estado === "pronto") {
+      mostrar("esperando");
+      temporizador = setTimeout(function () {
+        inicio = performance.now();
+        mostrar("rojo");
+      }, 1500 + Math.random() * 3000);
+    } else if (estado === "esperando") {
+      clearTimeout(temporizador);
+      mostrar("pronto");
+    } else if (estado === "rojo") {
+      mostrar("resultado", Math.round(performance.now() - inicio));
+    }
+  }
+
+  $hb.on("mousedown", pulsar);
+  $hb.on("keydown", function (e) {
+    if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      pulsar();
+    }
+  });
+
+  mostrar("inicio");
+});
+</script>
+</body>
+</html>
