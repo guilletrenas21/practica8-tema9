@@ -60,7 +60,6 @@ var lista = document.getElementById("elementos");
 var inputColor = document.getElementById("color");
 var raiz = document.documentElement;
 
-// Pone la comida numero i en la tarjeta
 function pintar(card, i) {
   card.dataset.i = i;
   var img = card.querySelector("img");
@@ -95,7 +94,6 @@ function inicial() {
   for (var i = 0; i < 6; i++) { crear(); }
 }
 
-// Botones de cada elemento (un solo evento en la lista: sirve tambien para los nuevos)
 lista.addEventListener("click", function (e) {
   var boton = e.target.closest("button");
   if (!boton) { return; }
@@ -116,7 +114,6 @@ lista.addEventListener("click", function (e) {
   }
 });
 
-// Formulario
 document.getElementById("bFondo").addEventListener("click", function () {
   var t = tonos(inputColor.value);
   for (var nombre in t) {

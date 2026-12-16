@@ -60,7 +60,6 @@
 $(function () {
   var $lista = $("#elementos");
 
-  // Pone la comida numero i en la tarjeta
   function pintar($card, i) {
     $card.data("i", i);
     $card.find("img").attr({ src: urlComida(i), alt: COMIDAS[i].n });
@@ -94,7 +93,6 @@ $(function () {
     for (var i = 0; i < 6; i++) { crear(); }
   }
 
-  // Botones de cada elemento (eventos delegados: sirven tambien para los nuevos)
   $lista.on("click", ".cambiar", function () {
     var $card = $(this).closest(".card");
     var $img = $card.find("img");
@@ -112,7 +110,6 @@ $(function () {
     });
   });
 
-  // Formulario
   $("#bFondo").on("click", function () {
     $(":root").css(tonos($("#color").val()));
   });

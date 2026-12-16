@@ -1,6 +1,4 @@
-// Datos y funciones comunes (JavaScript puro, sin jQuery)
 
-// Lista de comidas: nombre y codigo de la imagen (Twemoji, fondo transparente)
 var COMIDAS = [
   { n: "Pizza", c: "1f355" },
   { n: "Hamburguesa", c: "1f354" },
@@ -25,7 +23,6 @@ function urlComida(i) {
   return "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/" + COMIDAS[i].c + ".svg";
 }
 
-// Numero al azar distinto del actual (para que "Cambiar" siempre cambie)
 function azar(excepto) {
   var i;
   do {
@@ -34,7 +31,6 @@ function azar(excepto) {
   return i;
 }
 
-// Mezcla un color con negro (dest = 0) o con blanco (dest = 255)
 function mezcla(hex, dest, f) {
   var n = parseInt(hex.slice(1), 16);
   var r = n >> 16, g = (n >> 8) & 255, b = n & 255;
@@ -42,7 +38,6 @@ function mezcla(hex, dest, f) {
   return "rgb(" + m(r) + "," + m(g) + "," + m(b) + ")";
 }
 
-// Extra: 4 tonalidades del color elegido para toda la pagina
 function tonos(hex) {
   return {
     "--base": hex,
